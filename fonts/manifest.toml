@@ -6,164 +6,164 @@
 
 [source]
 # The commit of the Cruor project the fonts were built at.
-commit = "777120960fd302eb565806badf18a87b49beeffb"
+commit = "2af3073cf71670172f51410620c8652d91c8cbc5"
 
 [[font]]
 file = "CruorSansRegular-Regular.woff2"
-size = 19308
-sha256 = "6cfa5e15aed070339d2ca75d70e2c8131aceecfd720a7ca90b6e1b9dde29107e"
+size = 65376
+sha256 = "c66df0bee6787bf0a5bdb221fb9179a35d33592716bf62da545340faf3216f42"
 
 [[font]]
 file = "CruorSansRegular-Bold.woff2"
-size = 20748
-sha256 = "5a47de6a6c7d252fb792f072d05343fe20e0b7e8fe90976077a64475dec598f4"
+size = 74216
+sha256 = "8e47f386e81572e764314887c6a8bf0e5d3eb72fbdb7ba347231985d122236ea"
 
 [[font]]
 file = "CruorSansRegular-Italic.woff2"
-size = 20976
-sha256 = "582c14b86d3326269db5b68e9558c46450b057a1415f12cf4acfe0ecca999eb8"
+size = 66492
+sha256 = "c5e09713bcf358a8cc01e3251a9b237b0c810561fd3a8c234b80fe0292d0a244"
 
 [[font]]
 file = "CruorSansRegular-BoldItalic.woff2"
-size = 22300
-sha256 = "c4645e1e091969c05c0b3cd7bbb09869b628dfd3e6f7b4d047a7d1cbaf089b2b"
+size = 74332
+sha256 = "7387970e0f56d58e1470ea84d89a6a061b9f6cc3764638339f2a4c29e115e619"
 
 [[font]]
 file = "CruorLiteRegular-Regular.woff2"
-size = 22488
-sha256 = "8c2dd170b22d0792d8c3930bf5b74a7e270865cf3e004e67ace582950c383e36"
+size = 73816
+sha256 = "f4c67e114a1a0964e706609bf31f14d7beffdefdef3a190ba183e86fe95dca28"
 
 [[font]]
 file = "CruorLiteRegular-Bold.woff2"
-size = 25796
-sha256 = "22bcd40c0e162a9240e280d1f44e5095c0fc357932e77b6b0bef5c58a4069b3c"
+size = 88312
+sha256 = "9e1faaf1d8a24d0a0d3f805c1466505bc5a9e41cfbe276ada6a98a4771502fd1"
 
 [[font]]
 file = "CruorLiteRegular-Italic.woff2"
-size = 24244
-sha256 = "1ec59fec93db97ac9198a215d2d895800251ceb496a9808d354eb79cbbc77f0c"
+size = 74504
+sha256 = "831f9cda4c92322c4c236a0e648867883e2ef4d602e5c208483684194c1c16fa"
 
 [[font]]
 file = "CruorLiteRegular-BoldItalic.woff2"
-size = 27328
-sha256 = "31de214fae75f1281515bb5a77d89b5d0670ae81d16b5a4db26f7c33019559c8"
+size = 86804
+sha256 = "33640e4d9fd2ab5394d25b2fb9f705068958e7ff3d2f11a1836a1a16896ed46f"
 
 [[font]]
 file = "CruorThornamentalRegular-Regular.woff2"
-size = 26176
-sha256 = "a4287249f08bfed64a70000d6eb21f421fc2ef2fa5274744842695ca9d58e521"
+size = 89832
+sha256 = "7ffe3653c7a064ebf2e8414cb5adeaa457c3280553dbdaaecb827223cec0d5e9"
 
 [[font]]
 file = "CruorThornamentalRegular-Bold.woff2"
-size = 31220
-sha256 = "3a894fd50e501c3bbb37d096909547a679a9ecbb55ec7f600221c841ac46fc73"
+size = 108660
+sha256 = "08f28fd9ffe61c742111d89fb1e4ca0cff70350886666526048dd2d6fd3baedc"
 
 [[font]]
 file = "CruorThornamentalRegular-Italic.woff2"
-size = 28420
-sha256 = "51213f752b54d9f39f0d4d5173057f06df35929d06687833b97df465a5c85120"
+size = 90172
+sha256 = "7991d745cd271884597578e5e4dcc28070eba369113ccc97af4d538a2969edb9"
 
 [[font]]
 file = "CruorThornamentalRegular-BoldItalic.woff2"
-size = 33272
-sha256 = "a452ca498c8fcafbe344a90af8cd8075f27cbb0645800370c91e1bf1f9fbfbf0"
+size = 106196
+sha256 = "951a84a2945a1307ae652ef64a294fa6342942727664c8d0fa230427bfbf6efb"
 
 [[font]]
 file = "CruorSansMono-Regular.woff2"
-size = 23976
-sha256 = "087fd777ca94b1143be56962e7156b2d68b146a389727d188083a75c3a64848c"
+size = 67000
+sha256 = "4cf37bf6b73d786a672c229509b6af537a227ab2b1f939298a8c4760709d8547"
 
 [[font]]
 file = "CruorSansMono-Bold.woff2"
-size = 25412
-sha256 = "263e9db0a973cc09b60ca395aba482d9bf555fe5d2183c594e4bd86deabe5fe5"
+size = 75728
+sha256 = "b1b16404c1a2a8ec0b450b675afa9cd0a0e96fcaf987e00d48ca1accfa510a85"
 
 [[font]]
 file = "CruorSansMono-Italic.woff2"
-size = 25668
-sha256 = "b912754aa0d95309de1b0ceb274c89e66fc818705867b08b567105acf0e6eb04"
+size = 69388
+sha256 = "1fa105b89998a8c649f8498857f327aee427e0ec6ebb7e70079dd6e38cc810f2"
 
 [[font]]
 file = "CruorSansMono-BoldItalic.woff2"
-size = 27016
-sha256 = "6df373de67d04e4777e7bd31688ee2f26b13f9f58b15ecbaa93fdedfcf3a5448"
+size = 76600
+sha256 = "b03f74c63e52cd4f53168bfe14cabaf66bdd9d8fdde0979040657dbf5e6c1364"
 
 [[font]]
 file = "CruorLiteMono-Regular.woff2"
-size = 26808
-sha256 = "f1a605d5b7d205d37c14815dc2a77f44695d5903fc0666d77875bf6a5ce376d9"
+size = 74856
+sha256 = "0baa0dbc67d4d76854c5c99a69e32053a0b5117e2a117ad21f0c2c3d1d69eef0"
 
 [[font]]
 file = "CruorLiteMono-Bold.woff2"
-size = 30236
-sha256 = "1b4416099ae7ffa3d760dfe8a886e85f8a714f57e50c22e0a49cfa98fb1561ed"
+size = 88588
+sha256 = "b6714da3f8894ed358ad2d7ddc730e3d2733ae591896699e1270ea5157193a34"
 
 [[font]]
 file = "CruorLiteMono-Italic.woff2"
-size = 28772
-sha256 = "1685a74a2186f6e35ceeeeebc383b26201b2a5694b3231ad8dd4b767c2d244ca"
+size = 77308
+sha256 = "f85900f7d5a120a30b7c29cd04d05a05e26562807713dee72bcf4e9b76338395"
 
 [[font]]
 file = "CruorLiteMono-BoldItalic.woff2"
-size = 31748
-sha256 = "a6c431c79b0bb97e765a4d58fe5a84130f77400ce215c0f7e370f8b347561e82"
+size = 89300
+sha256 = "37918c95f0417a173231b4f40f09830194276616882d2cf7a445964fab1dd1da"
 
 [[font]]
 file = "CruorThornamentalMono-Regular.woff2"
-size = 30976
-sha256 = "fa3501f3f21ea38d8e20fde591b526d630b41cb17fa07ca950b0be8e4a516109"
+size = 91056
+sha256 = "f4b03928a1104c6da3067cb6afbf2526cf37f1b1a88ad64756db06d45bda7e9c"
 
 [[font]]
 file = "CruorThornamentalMono-Bold.woff2"
-size = 35192
-sha256 = "2dbf17dba73c7198bfe0fa5725773e9a3079ea282e110eeeea2dcbc68ade48b1"
+size = 109696
+sha256 = "cd8aed9b8b1e315562af88aa6d2e7bf3a4eca989d16f0df03e8457f9e4520774"
 
 [[font]]
 file = "CruorThornamentalMono-Italic.woff2"
-size = 33144
-sha256 = "6a625ffbf0ac2e53af162e14cfaa9435fc8bf4a888e270a168cbb567c116edbb"
+size = 92388
+sha256 = "ce63f512573debff3bac935122e09f3eb1094a6beb125b9b9126701d7d91dfe4"
 
 [[font]]
 file = "CruorThornamentalMono-BoldItalic.woff2"
-size = 37440
-sha256 = "d00863bb6f7f510392cb7fc371b7a29ecaa06ff60ca69d9451111832b29343c9"
+size = 108396
+sha256 = "c0084fdb4c78d6259e23c791bb9593de47de4085a2d072ece347ef45b4b631e1"
 
 [[font]]
 file = "CruorSansPixelated-Regular.woff2"
-size = 12736
-sha256 = "cebc92abb41a0f5566992edc71cd2c5ebb710ad178a5e4d080ae7eee96be2c80"
+size = 31704
+sha256 = "3b2e5d285d55a5d8616ad16e133b8d473bdf04ffbad2773a11aa9b6a27d25e17"
 
 [[font]]
 file = "CruorSansPixelated-Bold.woff2"
-size = 12920
-sha256 = "7d2238a47c9d4e570581dbce20d71c864c8659bf8c81fda1dfd5fe4c528dbb03"
+size = 31800
+sha256 = "442b6b3733508a9a580fe0f41b3daaf22903374c23add1b1790ad1040ef4ee25"
 
 [[font]]
 file = "CruorSansPixelated-Italic.woff2"
-size = 13444
-sha256 = "fd538232b82576de8aad89cc13bc0904cc3ac0382040f89ec0f4d739666a565f"
+size = 32172
+sha256 = "15c6a2a8f3a161ff30410f6dc83e1e7337b3cca3d582e8e89cee2b8e5823f5a2"
 
 [[font]]
 file = "CruorSansPixelated-BoldItalic.woff2"
-size = 13428
-sha256 = "349794b3f21519a7c7be4ddbcd176af1f7e0bd4208b0696b09cfe4d084c4a242"
+size = 31712
+sha256 = "55825225d2751173ec799e3f827c39407c8f3315f36b17d6dea5f1984a61725f"
 
 [[font]]
 file = "CruorPixelated-Regular.woff2"
-size = 14116
-sha256 = "aebe78edb305389b5c232c0c0305b4d7de9ffa5479651be644af5a818dec1398"
+size = 34800
+sha256 = "442477fb83f4a44087d7a4c17b287c31013516a2863b1129cd0446495ac64d57"
 
 [[font]]
 file = "CruorPixelated-Bold.woff2"
-size = 13812
-sha256 = "75ffa8004a694cb4098aa1659d73778c63dbbb3275b9fb75ab01dcb7f2e40c97"
+size = 34228
+sha256 = "570fcb50d8009b8207f6e38c9f9755d12d8b9c259a5154d9e9b90ba5e182f48e"
 
 [[font]]
 file = "CruorPixelated-Italic.woff2"
-size = 14668
-sha256 = "bdd1edd779e0b82abbd01afbf1d25918cec0dd0826ba4308d7151c248ddeae26"
+size = 32756
+sha256 = "4cc4e0c04f11c646998070ea7840feeab9ec8e0caa17d8781b4f6a96ac90f1ea"
 
 [[font]]
 file = "CruorPixelated-BoldItalic.woff2"
-size = 14292
-sha256 = "687339bce40490b10e048d29c80e77b647976536aa5d4e86423bcbd1e56fea9d"
+size = 32324
+sha256 = "be97ab10b15aaf1843130cdfe8af8c8f45b1d2110b639f222050bf387026046c"
