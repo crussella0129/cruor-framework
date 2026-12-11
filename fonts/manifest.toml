@@ -6,7 +6,7 @@
 
 [source]
 # The commit of the Cruor project the fonts were built at.
-commit = "f52147e5abf32d291f292eabb0d1d1e1580e9624"
+commit = "75166570433f41bce5794c513962672ec33be188"
 
 [[font]]
 file = "CruorSansRegular-Regular.woff2"
