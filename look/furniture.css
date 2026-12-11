@@ -1,0 +1,855 @@
+/*
+ * The furniture of Cruentous Atonement: the parts a page is built from.
+ *
+ * A page that has taken the look on (see cruentous-atonement.css) links this
+ * file after it and sets a part's class on plain HTML:
+ *
+ *   <button class="cruor-button">Atone</button>
+ *
+ * No part needs script. Each works by HTML and this stylesheet alone, on
+ * what a browser already gives: the states of a form's controls, a part
+ * that opens and closes, a part that comes up over the page.
+ *
+ * Every rule here is nested beneath the look's class, and every colour is
+ * named by a token of tokens.css. The blood fills a part that fills; it is
+ * never a ground for lettering, and wherever it fills it carries an edge,
+ * since it lies near the page's own ground.
+ *
+ * This file is offered under MIT OR Apache-2.0.
+ */
+
+.cruentous-atonement {
+  /* ---------------------------------------------------------------- */
+  /* Button                                                            */
+  /* ---------------------------------------------------------------- */
+
+  /* A slab lifted off the stone by a hard shadow. Pressed, it goes down
+     into the stone and the shadow with it. Its label is small, so it is
+     bone. */
+  & .cruor-button {
+    display: inline-block;
+    padding: 0.5em 1.1em;
+    border: 1px solid var(--cruor-border);
+    color: var(--cruor-text);
+    font: inherit;
+    font-size: var(--cruor-interface-size);
+    line-height: 1.2;
+    text-decoration: none;
+    text-shadow: none;
+    cursor: pointer;
+    background-color: var(--cruor-panel);
+    box-shadow: 3px 3px 0 var(--cruor-shadow);
+    transition:
+      transform 80ms ease-out,
+      box-shadow 80ms ease-out,
+      border-color 120ms ease-out;
+  }
+
+  & .cruor-button:hover {
+    border-color: var(--cruor-accent);
+  }
+
+  & .cruor-button:active {
+    border-color: var(--cruor-accent);
+    background-color: var(--cruor-sunken);
+    box-shadow: 0 0 0 var(--cruor-shadow);
+    transform: translate(3px, 3px);
+  }
+
+  & .cruor-button:is(:disabled, [aria-disabled="true"]) {
+    border-style: dashed;
+    border-color: var(--cruor-border);
+    color: var(--cruor-text-subdued);
+    cursor: not-allowed;
+    background-color: var(--cruor-panel);
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Fields                                                            */
+  /* ---------------------------------------------------------------- */
+
+  & .cruor-label {
+    display: block;
+    margin: 0 0 0.3em;
+    color: var(--cruor-text);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+  }
+
+  & .cruor-hint {
+    display: block;
+    margin: 0.3em 0 0;
+    color: var(--cruor-text-subdued);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+  }
+
+  & .cruor-fault {
+    display: block;
+    margin: 0.3em 0 0;
+    color: var(--cruor-accent);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+  }
+
+  /* A field is a ground set into the stone. */
+  & :is(.cruor-field, .cruor-choice) {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.5em 0.7em;
+    border: 1px solid var(--cruor-border);
+    border-radius: 0;
+    color: var(--cruor-text);
+    font: inherit;
+    font-size: var(--cruor-interface-size);
+    line-height: 1.3;
+    caret-color: var(--cruor-accent);
+    background-color: var(--cruor-sunken);
+    transition: border-color 120ms ease-out;
+  }
+
+  & .cruor-field::placeholder {
+    color: var(--cruor-text-subdued);
+    opacity: 1;
+  }
+
+  & :is(.cruor-field, .cruor-choice):is(:hover, :focus) {
+    border-color: var(--cruor-accent);
+  }
+
+  /* A fault is marked by more than its colour: a channel down its left. */
+  & .cruor-field[aria-invalid="true"] {
+    border-color: var(--cruor-accent);
+    box-shadow: inset 3px 0 0 var(--cruor-accent);
+  }
+
+  & :is(.cruor-field, .cruor-choice):disabled {
+    border-style: dashed;
+    border-color: var(--cruor-border);
+    color: var(--cruor-text-subdued);
+    cursor: not-allowed;
+  }
+
+  /* A choice from a list. Its mark is drawn in its padding, beside what is
+     chosen; its open list is the system's own. */
+  & .cruor-choice {
+    appearance: none;
+    padding-right: 2.2em;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--cruor-text-subdued) 50%),
+      linear-gradient(135deg, var(--cruor-text-subdued) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.1em) 55%,
+      calc(100% - 0.7em) 55%;
+    background-size: 0.4em 0.4em;
+    background-repeat: no-repeat;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Tick box and radio button                                         */
+  /* ---------------------------------------------------------------- */
+
+  /* Ticked, it is struck like a seal: arterial red set into the stone. */
+  & :is(.cruor-tick, .cruor-radio) {
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.4em 0 0;
+    border: 1px solid var(--cruor-border);
+    font-size: var(--cruor-interface-size);
+    vertical-align: -0.2em;
+    cursor: pointer;
+    background-color: var(--cruor-sunken);
+    transition: border-color 120ms ease-out;
+  }
+
+  & .cruor-radio {
+    border-radius: 50%;
+  }
+
+  & :is(.cruor-tick, .cruor-radio):hover {
+    border-color: var(--cruor-accent);
+  }
+
+  & :is(.cruor-tick, .cruor-radio):checked {
+    border-color: var(--cruor-accent);
+    background-color: var(--cruor-accent);
+    box-shadow: inset 0 0 0 3px var(--cruor-sunken);
+    animation: cruor-strike 160ms ease-out;
+  }
+
+  & :is(.cruor-tick, .cruor-radio):disabled {
+    border-style: dashed;
+    border-color: var(--cruor-border);
+    cursor: not-allowed;
+  }
+
+  & :is(.cruor-tick, .cruor-radio):disabled:checked {
+    background-color: var(--cruor-border);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Slider, progress and measure: what fills, fills with blood        */
+  /* ---------------------------------------------------------------- */
+
+  /* A slider is a channel cut in the stone. The blood runs in it as far as
+     the thumb, which is the blood's bright edge. */
+  & .cruor-slider {
+    appearance: none;
+    box-sizing: border-box;
+    width: 14em;
+    max-width: 100%;
+    height: 1em;
+    margin: 0;
+    border: 1px solid var(--cruor-border);
+    font-size: var(--cruor-interface-size);
+    vertical-align: middle;
+    cursor: pointer;
+    background-color: var(--cruor-sunken);
+    overflow: hidden;
+  }
+
+  & .cruor-slider::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  & .cruor-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.35em;
+    height: 100%;
+    border: 0;
+    background-color: var(--cruor-blood-edge);
+    box-shadow: -100vw 0 0 100vw var(--cruor-blood);
+  }
+
+  & .cruor-slider::-moz-range-track {
+    height: 100%;
+    background: none;
+  }
+
+  & .cruor-slider::-moz-range-progress {
+    height: 100%;
+    background-color: var(--cruor-blood);
+  }
+
+  & .cruor-slider::-moz-range-thumb {
+    width: 0.35em;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--cruor-blood-edge);
+  }
+
+  & .cruor-slider:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+
+  /* Progress is a vial filling. */
+  & .cruor-progress {
+    appearance: none;
+    box-sizing: border-box;
+    width: 14em;
+    max-width: 100%;
+    height: 1em;
+    border: 1px solid var(--cruor-border);
+    font-size: var(--cruor-interface-size);
+    vertical-align: middle;
+    background-color: var(--cruor-sunken);
+    overflow: hidden;
+  }
+
+  & .cruor-progress::-webkit-progress-bar {
+    background-color: var(--cruor-sunken);
+  }
+
+  & .cruor-progress::-webkit-progress-value {
+    box-sizing: border-box;
+    border-right: 0.35em solid var(--cruor-blood-edge);
+    background-color: var(--cruor-blood);
+  }
+
+  & .cruor-progress::-moz-progress-bar {
+    box-sizing: border-box;
+    border-right: 0.35em solid var(--cruor-blood-edge);
+    background-color: var(--cruor-blood);
+  }
+
+  /* With no value, it seeps: an edge of blood passes along it. */
+  & .cruor-progress:indeterminate {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--cruor-blood) 40%,
+      var(--cruor-blood-edge) 50%,
+      transparent 50%
+    );
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    background-position: 40% 0;
+    animation: cruor-seep 2.4s linear infinite;
+  }
+
+  & .cruor-progress:indeterminate::-webkit-progress-bar {
+    background-color: transparent;
+  }
+
+  & .cruor-progress:indeterminate::-webkit-progress-value {
+    border: 0;
+    background: none;
+  }
+
+  & .cruor-progress:indeterminate::-moz-progress-bar {
+    background-color: transparent;
+    border: 0;
+  }
+
+  /* A measure fills with blood too. The lower it stands against what is
+     wanted of it, the more of its edge shows. */
+  & .cruor-measure {
+    appearance: none;
+    box-sizing: border-box;
+    width: 14em;
+    max-width: 100%;
+    height: 1em;
+    border: 1px solid var(--cruor-border);
+    font-size: var(--cruor-interface-size);
+    vertical-align: middle;
+    background-color: var(--cruor-sunken);
+    overflow: hidden;
+  }
+
+  & .cruor-measure::-webkit-meter-bar {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    background-color: var(--cruor-sunken);
+  }
+
+  & .cruor-measure::-webkit-meter-optimum-value {
+    box-sizing: border-box;
+    border-right: 0.2em solid var(--cruor-blood-edge);
+    background: none;
+    background-color: var(--cruor-blood);
+  }
+
+  & .cruor-measure::-webkit-meter-suboptimum-value {
+    box-sizing: border-box;
+    border-right: 0.9em solid var(--cruor-blood-edge);
+    background: none;
+    background-color: var(--cruor-blood);
+  }
+
+  & .cruor-measure::-webkit-meter-even-less-good-value {
+    box-sizing: border-box;
+    border-right: 0.2em solid var(--cruor-blood);
+    background: none;
+    background-color: var(--cruor-blood-edge);
+  }
+
+  & .cruor-measure::-moz-meter-bar {
+    box-sizing: border-box;
+    border-right: 0.2em solid var(--cruor-blood-edge);
+    background: none;
+    background-color: var(--cruor-blood);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Plate and panel                                                   */
+  /* ---------------------------------------------------------------- */
+
+  /* A plate holds one thing among others: a slab lifted off the stone by a
+     hard shadow. A plate may be a link. */
+  & .cruor-plate {
+    display: block;
+    box-sizing: border-box;
+    padding: 1em 1.2em;
+    border: 1px solid var(--cruor-border);
+    color: var(--cruor-text);
+    text-decoration: none;
+    background-color: var(--cruor-panel);
+    box-shadow: 3px 3px 0 var(--cruor-shadow);
+    transition:
+      border-color 120ms ease-out,
+      box-shadow 120ms ease-out;
+  }
+
+  & a.cruor-plate:is(:hover, :focus-visible) {
+    border-color: var(--cruor-heading-foot);
+    border-left-color: var(--cruor-accent);
+    box-shadow:
+      0 0 0 1px var(--cruor-heading-foot),
+      3px 3px 0 1px var(--cruor-shadow);
+  }
+
+  /* A panel is the same ground with no lift. */
+  & .cruor-panel {
+    box-sizing: border-box;
+    padding: 1em 1.2em;
+    border: 1px solid var(--cruor-border);
+    color: var(--cruor-text);
+    background-color: var(--cruor-panel);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* The void                                                          */
+  /* ---------------------------------------------------------------- */
+
+  /* A panel of pure black beside the obsidian page, lettered in salmon,
+     with crimson for its structure. Everything in it is small. */
+  & .cruor-void {
+    box-sizing: border-box;
+    padding: 1em 1.2em;
+    border: 1px solid var(--cruor-void-border);
+    color: var(--cruor-void-text);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+    background-color: var(--cruor-void-ground);
+  }
+
+  & .cruor-void :is(p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6) {
+    color: var(--cruor-void-text);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+  }
+
+  & .cruor-void a {
+    color: var(--cruor-void-accent);
+  }
+
+  & .cruor-void small {
+    color: var(--cruor-void-text-subdued);
+  }
+
+  /* The row of the current item: a tint, and a channel of crimson beside
+     it. Subdued lettering is not set here; it would fall short. */
+  & .cruor-void [aria-current]:not([aria-current="false"]) {
+    display: block;
+    padding: 0.15em 0.7em;
+    color: var(--cruor-void-text);
+    text-decoration: none;
+    background-color: var(--cruor-void-row);
+    box-shadow: inset 3px 0 0 var(--cruor-void-channel);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Notice                                                            */
+  /* ---------------------------------------------------------------- */
+
+  /* Something set apart from the text and fed by a channel of blood. Its
+     three kinds are told apart by the channel's make as well as its colour:
+     a note's is single, a warning's broken, a fault's doubled. */
+  & .cruor-notice {
+    box-sizing: border-box;
+    margin: 1em 0;
+    padding: 0.6em 1em;
+    border: 1px solid var(--cruor-border);
+    border-left: 4px solid var(--cruor-heading-foot);
+    color: var(--cruor-text);
+    background-color: var(--cruor-panel);
+  }
+
+  & .cruor-notice[data-kind="warning"] {
+    border-left: 4px dashed var(--cruor-accent);
+  }
+
+  & .cruor-notice[data-kind="fault"] {
+    border-color: var(--cruor-accent);
+    border-left: 6px double var(--cruor-accent);
+  }
+
+  & :is(.cruor-plate, .cruor-panel, .cruor-void, .cruor-notice) > :first-child {
+    margin-top: 0;
+  }
+
+  & :is(.cruor-plate, .cruor-panel, .cruor-void, .cruor-notice) > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Fold                                                              */
+  /* ---------------------------------------------------------------- */
+
+  /* A part that opens and closes: `<details class="cruor-fold">`. Its mark
+     turns as it opens, and the rule beneath it bleeds. */
+  & .cruor-fold {
+    border-bottom: 1px solid var(--cruor-border);
+  }
+
+  & .cruor-fold > summary {
+    padding: 0.5em 0;
+    color: var(--cruor-text);
+    font-size: var(--cruor-interface-size);
+    text-shadow: none;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  & .cruor-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  & .cruor-fold > summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0.7em 0.12em 0.15em;
+    border-top: 2px solid var(--cruor-heading-foot);
+    border-right: 2px solid var(--cruor-heading-foot);
+    transform: rotate(45deg);
+    transition: transform 160ms ease-out;
+  }
+
+  & .cruor-fold[open] {
+    border-bottom-color: var(--cruor-inscription);
+  }
+
+  & .cruor-fold[open] > summary::before {
+    border-color: var(--cruor-accent);
+    transform: rotate(135deg);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Rise                                                              */
+  /* ---------------------------------------------------------------- */
+
+  /* A part that comes up over the page: anything with `popover`, or a
+     `<dialog>`. A button raises it with `popovertarget`, or raises a dialog
+     as a modal one with `commandfor` and `command="show-modal"`. */
+  & .cruor-rise {
+    box-sizing: border-box;
+    max-width: min(32rem, calc(100vw - 2rem));
+    padding: 1.2em 1.4em;
+    border: 1px solid var(--cruor-heading-foot);
+    color: var(--cruor-text);
+    background-color: var(--cruor-panel);
+    box-shadow: 6px 6px 0 var(--cruor-shadow);
+  }
+
+  & .cruor-rise::backdrop {
+    background-color: color-mix(in srgb, var(--cruor-shadow) 72%, transparent);
+  }
+
+  & .cruor-rise > :first-child {
+    margin-top: 0;
+  }
+
+  & .cruor-rise > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Headings within a container                                       */
+  /* ---------------------------------------------------------------- */
+
+  /* A heading set in a part that has a ground of its own is lettered flat
+     and not carved, so that what it stands at there can be measured. */
+  & :is(.cruor-plate, .cruor-panel, .cruor-notice, .cruor-fold, .cruor-rise)
+    :is(h1, h2, h3) {
+    color: var(--cruor-inscription);
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 0 0.6em color-mix(in srgb, var(--cruor-inscription) 22%, transparent);
+    filter: none;
+    animation: none;
+  }
+
+  & .cruor-void :is(h1, h2, h3) {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    filter: none;
+    animation: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Masthead                                                          */
+  /* ---------------------------------------------------------------- */
+
+  /* The head of a page. It has no ground of its own: it lies on the stone.
+     An eight-bit briar grows along its foot: a stem of pooled blood, hooked
+     thorns with blood on their points, a leaf, a cluster of berries. */
+  & .cruor-masthead {
+    position: relative;
+    padding: 0 0 1.6em;
+    margin: 0 0 2.2em;
+    color: var(--cruor-text);
+  }
+
+  & .cruor-masthead > :first-child {
+    margin-top: 0;
+  }
+
+  & .cruor-masthead::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 36px;
+    margin-top: -19px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='36' viewBox='0 0 32 12' shape-rendering='crispEdges'%3E%3Crect x='28' y='2' width='1' height='1' fill='%23ff4b4b'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23ff4b4b'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%23ff4b4b'/%3E%3Crect x='22' y='3' width='2' height='1' fill='%235c1416'/%3E%3Crect x='27' y='3' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='21' y='4' width='2' height='1' fill='%235c1416'/%3E%3Crect x='26' y='4' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='1' y='5' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='4' y='5' width='6' height='1' fill='%23ba1a1a'/%3E%3Crect x='12' y='5' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='20' y='5' width='2' height='1' fill='%235c1416'/%3E%3Crect x='24' y='5' width='4' height='1' fill='%23ba1a1a'/%3E%3Crect x='0' y='6' width='4' height='1' fill='%23ba1a1a'/%3E%3Crect x='4' y='6' width='6' height='1' fill='%236e1012'/%3E%3Crect x='10' y='6' width='4' height='1' fill='%23ba1a1a'/%3E%3Crect x='20' y='6' width='4' height='1' fill='%23ba1a1a'/%3E%3Crect x='24' y='6' width='4' height='1' fill='%236e1012'/%3E%3Crect x='28' y='6' width='4' height='1' fill='%23ba1a1a'/%3E%3Crect x='0' y='7' width='4' height='1' fill='%236e1012'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='10' y='7' width='4' height='1' fill='%236e1012'/%3E%3Crect x='14' y='7' width='6' height='1' fill='%23ba1a1a'/%3E%3Crect x='20' y='7' width='4' height='1' fill='%236e1012'/%3E%3Crect x='24' y='7' width='1' height='1' fill='%23ba1a1a'/%3E%3Crect x='25' y='7' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='27' y='7' width='5' height='1' fill='%236e1012'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23ff3b2f'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23d50210'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='13' y='8' width='7' height='1' fill='%236e1012'/%3E%3Crect x='20' y='8' width='1' height='1' fill='%23ba1a1a'/%3E%3Crect x='22' y='8' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='28' y='8' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='29' y='8' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='31' y='8' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23ff4b4b'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%23d50210'/%3E%3Crect x='16' y='9' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='17' y='9' width='2' height='1' fill='%238a1c1c'/%3E%3Crect x='19' y='9' width='1' height='1' fill='%233a0a0b'/%3E%3Crect x='30' y='9' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='18' y='10' width='1' height='1' fill='%238a1c1c'/%3E%3Crect x='31' y='10' width='1' height='1' fill='%23ff4b4b'/%3E%3Crect x='19' y='11' width='1' height='1' fill='%23ff4b4b'/%3E%3C/svg%3E") 0 0 / 96px 36px repeat-x;
+    image-rendering: pixelated;
+    animation: cruor-briar 2.4s steps(40, end) 0.4s both;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Bar of links, and trail                                           */
+  /* ---------------------------------------------------------------- */
+
+  /* A bar of links: a list, laid in a row. The link of the page a reader
+     is on is marked with `aria-current`, and shown by a bar beneath it as
+     well as by its colour. */
+  & .cruor-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.4em;
+    padding: 0;
+    margin: 0;
+    font-size: var(--cruor-interface-size);
+    list-style: none;
+  }
+
+  & .cruor-links > li {
+    font-size: inherit;
+    text-shadow: none;
+  }
+
+  & .cruor-links > li::before {
+    content: none;
+  }
+
+  & .cruor-links a {
+    display: inline-block;
+    padding: 0.2em 0;
+    border-bottom: 2px solid transparent;
+    color: var(--cruor-link);
+    text-decoration: none;
+  }
+
+  & .cruor-links a:hover {
+    border-bottom-color: currentColor;
+  }
+
+  & .cruor-links [aria-current]:not([aria-current="false"]) {
+    border-bottom-color: var(--cruor-accent);
+    color: var(--cruor-text);
+  }
+
+  /* A trail back to where a reader came from: an ordered list, laid in a
+     row. The last place is the one a reader is on. */
+  & .cruor-trail {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    font-size: var(--cruor-interface-size);
+    list-style: none;
+  }
+
+  & .cruor-trail > li {
+    color: var(--cruor-text-subdued);
+    font-size: inherit;
+    text-shadow: none;
+  }
+
+  & .cruor-trail > li::marker {
+    content: none;
+  }
+
+  & .cruor-trail > li + li::before {
+    content: "";
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0.75em 0.12em 0.45em;
+    border-top: 1px solid var(--cruor-text-subdued);
+    border-right: 1px solid var(--cruor-text-subdued);
+    transform: rotate(45deg);
+  }
+
+  & .cruor-trail a {
+    color: var(--cruor-link);
+  }
+
+  & .cruor-trail [aria-current]:not([aria-current="false"]) {
+    color: var(--cruor-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Small pieces                                                      */
+  /* ---------------------------------------------------------------- */
+
+  /* A badge: a word set into the stone. Its fault kind is marked by a
+     doubled edge as well as by its colour. */
+  & .cruor-badge {
+    display: inline-block;
+    padding: 0.05em 0.55em;
+    border: 1px solid var(--cruor-border);
+    color: var(--cruor-text);
+    font-size: var(--cruor-interface-size);
+    line-height: 1.4;
+    text-shadow: none;
+    vertical-align: baseline;
+    background-color: var(--cruor-sunken);
+  }
+
+  & .cruor-badge[data-kind="fault"] {
+    border: 3px double var(--cruor-accent);
+    color: var(--cruor-accent);
+    background-color: var(--cruor-sunken);
+  }
+
+  /* The seal, for a paragraph that is not the first after a heading: its
+     first letter struck in arterial red. */
+  & .cruor-seal::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    font-family: var(--cruor-seal-font), serif;
+    font-size: calc(var(--cruor-seal-size) * 1em);
+    font-weight: 700;
+    line-height: 0.82;
+    color: var(--cruor-heading-top);
+    text-shadow:
+      0 2px 0 color-mix(in srgb, var(--cruor-heading-foot) 30%, var(--cruor-shadow)),
+      0 0 0.35em color-mix(in srgb, var(--cruor-heading-top) 35%, transparent);
+  }
+
+  /* The sigil between two clotted rules, for a divider that is not an
+     `<hr>`. */
+  & .cruor-sigil {
+    position: relative;
+    height: 1.75rem;
+    margin: 2em 0;
+    border: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cruor-border) 18%,
+        var(--cruor-border) 44%,
+        transparent 44%,
+        transparent 56%,
+        var(--cruor-border) 56%,
+        var(--cruor-border) 82%,
+        transparent
+      )
+      center / 100% 1px no-repeat;
+  }
+
+  & .cruor-sigil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: auto;
+    background-color: var(--cruor-heading-foot);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='11.5'/%3E%3Cpath d='M6.6 10.6h18.8L16 27z'/%3E%3Cpath d='M16 1.5v29M11.5 6.5h9'/%3E%3Ccircle cx='16' cy='15.2' r='1.9' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='11.5'/%3E%3Cpath d='M6.6 10.6h18.8L16 27z'/%3E%3Cpath d='M16 1.5v29M11.5 6.5h9'/%3E%3Ccircle cx='16' cy='15.2' r='1.9' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* A hairline: crimson scored into the stone, fading at both ends, with a
+     faint glow and a dark cut beneath. */
+  & .cruor-hairline {
+    height: 1px;
+    margin: 1.4em 0;
+    border: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--cruor-inscription) 18%,
+      var(--cruor-heading-foot) 82%,
+      transparent
+    );
+    box-shadow:
+      0 0 6px color-mix(in srgb, var(--cruor-inscription) 45%, transparent),
+      0 1px 0 color-mix(in srgb, var(--cruor-void-border) 90%, transparent);
+  }
+
+  /* A loader: a drop that gathers and falls, for something waited for. */
+  & .cruor-loader {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1.9em;
+    vertical-align: middle;
+  }
+
+  & .cruor-loader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0.2em;
+    width: 0.6em;
+    height: 0.8em;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    background-color: var(--cruor-heading-foot);
+    box-shadow: inset 0.08em 0.1em 0 var(--cruor-heading-top);
+    animation: cruor-drip 1.5s cubic-bezier(0.6, 0, 0.9, 0.5) infinite;
+  }
+}
+
+/* A tick or a pick is struck, not faded in. */
+@keyframes cruor-strike {
+  from {
+    box-shadow: inset 0 0 0 0 var(--cruor-sunken);
+    transform: scale(1.35);
+  }
+  to {
+    box-shadow: inset 0 0 0 3px var(--cruor-sunken);
+    transform: scale(1);
+  }
+}
+
+/* An edge of blood passes along a vial that has no measure yet. */
+@keyframes cruor-seep {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* The briar grows in along a masthead's foot, one column at a time. */
+@keyframes cruor-briar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* A drop gathers, swells, falls and is gone. */
+@keyframes cruor-drip {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0.1em) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(1.1em) scale(0.9);
+  }
+}
