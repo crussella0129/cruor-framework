@@ -123,6 +123,15 @@ A font file is named for its family and style, as
 `CruorLiteMono-BoldItalic.woff2` is. Open `fonts/specimen.html` in a browser
 to see all thirty-two.
 
+Every family covers Basic Latin, Latin-1 Supplement and Latin Extended-A, the
+Mathematical Operators and Arrows blocks whole, MathML Core italic alphanumerics
+and a full OpenType `MATH` v1.0 table (display big operators, stretchy
+delimiters, radicals and centered accents), musical notes, Cruor dingbats, and
+connectable blood-briar (`U+E900` to `U+E909`) and barbed-wire (`U+E90A` to
+`U+E913`) border tiles with the Sanguine Sigil (`U+E914`). The fixed-pitch and
+pixelated families also include box drawing, block elements, Braille and
+Powerline separators.
+
 ### Using them in a page
 
 Serve the fonts' folder with the page, link `fonts.css`, and name a family:
@@ -133,6 +142,7 @@ Serve the fonts' folder with the page, link `fonts.css`, and name a family:
   body { font-family: "Cruor Lite Regular", serif; }
   h1 { font-family: "Cruor Thornamental Regular", serif; }
   code { font-family: "Cruor Sans Mono", monospace; }
+  math { font-family: "Cruor Sans Regular", math; }
 </style>
 ```
 
